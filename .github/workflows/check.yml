@@ -1,0 +1,29 @@
+name: Package checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build wheel distribution
+        run: |
+          python -m pip install --upgrade pip wheel "setuptools>=64"
+          python -m pip wheel --no-deps . -w dist
+      - name: Install wheel and run isolated test suite outside repository root
+        run: |
+          WHEEL_FILE=$(ls dist/resolvage-*.whl)
+          python -m pip install "${WHEEL_FILE}[test]"
+          mkdir -p /tmp/resolvage-isolated-check
+          cd /tmp/resolvage-isolated-check
+          python -c "import pathlib, resolvage; assert 'site-packages' in str(pathlib.Path(resolvage.__file__).resolve())"
+          python -m pytest "$GITHUB_WORKSPACE/tests" -q
+          python "$GITHUB_WORKSPACE/examples/quick_start.py"

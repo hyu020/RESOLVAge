@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this software when using RESOLVAge in your research."
+title: "RESOLVAge: Measurement-aware physiological age and organ attributions from incomplete clinical panels"
+type: software
+authors:
+  - family-names: Yu
+    given-names: Huichuan
+    email: yuhch5@mail.sysu.edu.cn
+version: 1.0.0
+date-released: 2026-11-21
+license: MIT
+repository-code: "https://github.com/hyu020/RESOLVAge"
+url: "https://github.com/hyu020/RESOLVAge"
+keywords:
+  - aging
+  - physiological-age
+  - clinical-biomarkers
+  - competing-risks
+  - diagnostic-stewardship

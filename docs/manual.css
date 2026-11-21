@@ -1,0 +1,23 @@
+/* RESOLVAge manual stylesheet */
+:root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #333333; }
+body { max-width: 980px; margin: 48px auto; padding: 0 36px 80px; line-height: 1.6; }
+header { padding-bottom: 24px; border-bottom: 3px solid #87b13f; margin-bottom: 30px; }
+h1, h2, h3, #TOC { font-family: Arial, Helvetica, sans-serif; }
+h1.title { color: #87b13f; }
+h1 { color: #1a81c2; font-size: 2em; line-height: 1.2; margin-top: 2em; }
+h2 { color: #1a81c2; font-size: 1.35em; padding-top: .7em; border-bottom: 1px solid #dddddd; }
+h3 { color: #1a81c2; font-size: 1.05em; margin-bottom: .4em; }
+a { color: #1a81c2; text-decoration-thickness: 1px; }
+code, pre { font-family: Consolas, "Liberation Mono", monospace; font-size: .86em; }
+code { background: #f0f0f0; padding: .1em .25em; }
+pre { background: #f0f0f0; padding: 16px 20px; overflow-x: auto; border-left: 3px solid #87b13f; }
+pre code { padding: 0; font-size: 1em; background: none; }
+.sourceCode span { color: inherit; }
+table { width: 100%; border-collapse: collapse; font-size: .88em; margin: 1.2em 0; }
+th { text-align: left; background: #f0f0f0; border-bottom: 2px solid #87b13f; }
+td, th { padding: 9px 11px; border-bottom: 1px solid #dddddd; vertical-align: top; }
+td code { overflow-wrap: anywhere; }
+#TOC { font-size: .88em; padding: 20px 25px; background: #f9f9f9; border-left: 3px solid #87b13f; }
+#TOC ul { list-style: none; padding-left: 18px; }
+@media (max-width: 700px) { body { margin: 20px auto; padding: 0 16px 50px; } table { display: block; overflow-x: auto; } }
+@media print { body { max-width: none; margin: 0; padding: 0; } a { color: inherit; } pre { white-space: pre-wrap; } }

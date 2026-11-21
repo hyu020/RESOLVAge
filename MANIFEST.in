@@ -1,0 +1,7 @@
+include LICENSE README.md NEWS.md CITATION.cff VERSION
+recursive-include docs *.md *.pdf *.html *.css
+recursive-include vignettes *.qmd
+recursive-include examples *.py *.csv
+recursive-include tests *.py *.npz *.md
+recursive-include tools *.py
+recursive-include calculator *.html

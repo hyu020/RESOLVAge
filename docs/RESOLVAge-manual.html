@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Huichuan Yu" />
+  <meta name="dcterms.date" content="2026-11-21" />
+  <title>RESOLVAge: User Guide and Reference Manual</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; }
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.at { color: #7d9029; }
+code span.bn { color: #40a070; }
+code span.bu { color: #008000; }
+code span.cf { color: #007020; font-weight: bold; }
+code span.ch { color: #4070a0; }
+code span.cn { color: #880000; }
+code span.co { color: #60a0b0; font-style: italic; }
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.do { color: #ba2121; font-style: italic; }
+code span.dt { color: #902000; }
+code span.dv { color: #40a070; }
+code span.er { color: #ff0000; font-weight: bold; }
+code span.ex { }
+code span.fl { color: #40a070; }
+code span.fu { color: #06287e; }
+code span.im { color: #008000; font-weight: bold; }
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; }
+code span.kw { color: #007020; font-weight: bold; }
+code span.op { color: #666666; }
+code span.ot { color: #007020; }
+code span.pp { color: #bc7a00; }
+code span.sc { color: #4070a0; }
+code span.ss { color: #bb6688; }
+code span.st { color: #4070a0; }
+code span.va { color: #19177c; }
+code span.vs { color: #4070a0; }
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; }
+</style>
+  <style type="text/css">
+:root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #333333; }
+body { max-width: 980px; margin: 48px auto; padding: 0 36px 80px; line-height: 1.6; }
+header { padding-bottom: 24px; border-bottom: 3px solid #87b13f; margin-bottom: 30px; }
+h1, h2, h3, #TOC { font-family: Arial, Helvetica, sans-serif; }
+h1.title { color: #87b13f; }
+h1 { color: #1a81c2; font-size: 2em; line-height: 1.2; margin-top: 2em; }
+h2 { color: #1a81c2; font-size: 1.35em; padding-top: .7em; border-bottom: 1px solid #dddddd; }
+h3 { color: #1a81c2; font-size: 1.05em; margin-bottom: .4em; }
+a { color: #1a81c2; text-decoration-thickness: 1px; }
+code, pre { font-family: Consolas, "Liberation Mono", monospace; font-size: .86em; }
+code { background: #f0f0f0; padding: .1em .25em; }
+pre { background: #f0f0f0; padding: 16px 20px; overflow-x: auto; border-left: 3px solid #87b13f; }
+pre code { padding: 0; font-size: 1em; background: none; }
+.sourceCode span { color: inherit; }
+table { width: 100%; border-collapse: collapse; font-size: .88em; margin: 1.2em 0; }
+th { text-align: left; background: #f0f0f0; border-bottom: 2px solid #87b13f; }
+td, th { padding: 9px 11px; border-bottom: 1px solid #dddddd; vertical-align: top; }
+td code { overflow-wrap: anywhere; }
+#TOC { font-size: .88em; padding: 20px 25px; background: #f9f9f9; border-left: 3px solid #87b13f; }
+#TOC ul { list-style: none; padding-left: 18px; }
+@media (max-width: 700px) { body { margin: 20px auto; padding: 0 16px 50px; } table { display: block; overflow-x: auto; } }
+@media print { body { max-width: none; margin: 0; padding: 0; } a { color: inherit; } pre { white-space: pre-wrap; } }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">RESOLVAge: User Guide and Reference Manual</h1>
+<p class="author">Huichuan Yu</p>
+<p class="date">21 November 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#package-information" id="toc-package-information"><span class="toc-section-number">1</span> Package information</a></li>
+<li><a href="#user-guide" id="toc-user-guide"><span class="toc-section-number">2</span> User guide</a>
+<ul>
+<li><a href="#introduction" id="toc-introduction"><span class="toc-section-number">2.1</span> Introduction</a></li>
+<li><a href="#installation" id="toc-installation"><span class="toc-section-number">2.2</span> Installation</a></li>
+<li><a href="#define-synthetic-observations" id="toc-define-synthetic-observations"><span class="toc-section-number">2.3</span> Define synthetic
+observations</a></li>
+<li><a href="#score-a-partial-clinical-panel" id="toc-score-a-partial-clinical-panel"><span class="toc-section-number">2.4</span> Score a partial clinical
+panel</a></li>
+<li><a href="#inspect-organ-axis-support" id="toc-inspect-organ-axis-support"><span class="toc-section-number">2.5</span> Inspect organ-axis
+support</a></li>
+<li><a href="#policy-bound-sequential-reflex-recommendations" id="toc-policy-bound-sequential-reflex-recommendations"><span class="toc-section-number">2.6</span> Policy-bound sequential reflex
+recommendations</a></li>
+<li><a href="#compare-longitudinal-visits-on-shared-panels" id="toc-compare-longitudinal-visits-on-shared-panels"><span class="toc-section-number">2.7</span> Compare longitudinal visits on
+shared panels</a></li>
+<li><a href="#session-information" id="toc-session-information"><span class="toc-section-number">2.8</span> Session information</a></li>
+</ul></li>
+<li><a href="#input-specification" id="toc-input-specification"><span class="toc-section-number">3</span> Input specification</a>
+<ul>
+<li><a href="#optional-derived-measurements" id="toc-optional-derived-measurements"><span class="toc-section-number">3.1</span> Optional derived
+measurements</a></li>
+<li><a href="#longitudinal-and-outcome-data" id="toc-longitudinal-and-outcome-data"><span class="toc-section-number">3.2</span> Longitudinal and outcome
+data</a></li>
+</ul></li>
+<li><a href="#model-description" id="toc-model-description"><span class="toc-section-number">4</span> Model description</a>
+<ul>
+<li><a href="#hybrid-conditional-state-architecture-and-age-scale" id="toc-hybrid-conditional-state-architecture-and-age-scale"><span class="toc-section-number">4.1</span> Hybrid conditional state
+architecture and age scale</a></li>
+<li><a href="#organ-axis-attributions-and-information-completeness-index-ici" id="toc-organ-axis-attributions-and-information-completeness-index-ici"><span class="toc-section-number">4.2</span> Organ-axis attributions and
+Information Completeness Index (ICI)</a></li>
+<li><a href="#full-panel-reconstruction-intervals-and-baseline-hazard-calibration" id="toc-full-panel-reconstruction-intervals-and-baseline-hazard-calibration"><span class="toc-section-number">4.3</span> Full-panel reconstruction
+intervals and baseline-hazard calibration</a></li>
+<li><a href="#policy-bound-sequential-reflex-testing-resolvage-adapt" id="toc-policy-bound-sequential-reflex-testing-resolvage-adapt"><span class="toc-section-number">4.4</span> Policy-bound sequential reflex
+testing (<code>RESOLVAge-Adapt</code>)</a></li>
+<li><a href="#supported-axis-survival-and-competing-risks-inference-resolvage.laws" id="toc-supported-axis-survival-and-competing-risks-inference-resolvage.laws"><span class="toc-section-number">4.5</span> Supported-axis survival and
+competing-risks inference (<code>resolvage.laws</code>)</a></li>
+<li><a href="#numerical-assets" id="toc-numerical-assets"><span class="toc-section-number">4.6</span> Numerical assets</a></li>
+<li><a href="#references" id="toc-references"><span class="toc-section-number">4.7</span> References</a></li>
+</ul></li>
+<li><a href="#function-reference" id="toc-function-reference"><span class="toc-section-number">5</span> Function reference</a>
+<ul>
+<li><a href="#resolvageengine" id="toc-resolvageengine"><span class="toc-section-number">5.1</span> RESOLVAgeEngine</a></li>
+<li><a href="#predict" id="toc-predict"><span class="toc-section-number">5.2</span> predict</a></li>
+<li><a href="#fit_baseline_hazard_offset" id="toc-fit_baseline_hazard_offset"><span class="toc-section-number">5.3</span>
+fit_baseline_hazard_offset</a></li>
+<li><a href="#transforms-and-score_arrays" id="toc-transforms-and-score_arrays"><span class="toc-section-number">5.4</span> transforms and
+score_arrays</a></li>
+<li><a href="#harmonize_physiological_identities" id="toc-harmonize_physiological_identities"><span class="toc-section-number">5.5</span>
+harmonize_physiological_identities</a></li>
+<li><a href="#recommend_next_assays-and-recommend_next_bundles" id="toc-recommend_next_assays-and-recommend_next_bundles"><span class="toc-section-number">5.6</span> recommend_next_assays and
+recommend_next_bundles</a></li>
+<li><a href="#decisiontarget-and-recommend_for_patient" id="toc-decisiontarget-and-recommend_for_patient"><span class="toc-section-number">5.7</span> DecisionTarget and
+recommend_for_patient</a></li>
+<li><a href="#adaptivetester-learn_then_test-and-evaluation-helpers" id="toc-adaptivetester-learn_then_test-and-evaluation-helpers"><span class="toc-section-number">5.8</span> AdaptiveTester, learn_then_test
+and evaluation helpers</a></li>
+<li><a href="#longitudinal-methods" id="toc-longitudinal-methods"><span class="toc-section-number">5.9</span> Longitudinal methods</a></li>
+<li><a href="#extract_native_homeostatic_curves" id="toc-extract_native_homeostatic_curves"><span class="toc-section-number">5.10</span>
+extract_native_homeostatic_curves</a></li>
+<li><a href="#supported-axis-survival-competing-risks-and-breadth-functions-resolvage.laws" id="toc-supported-axis-survival-competing-risks-and-breadth-functions-resolvage.laws"><span class="toc-section-number">5.11</span> Supported-axis survival,
+competing-risks and breadth functions
+(<code>resolvage.laws</code>)</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 data-number="1" id="package-information"><span class="header-section-number">1</span> Package information</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Package</td>
+<td>RESOLVAge (<code>resolvage</code>)</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>1.0.0</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>21 November 2026</td>
+</tr>
+<tr>
+<td>Title</td>
+<td>Measurement-aware physiological age from incomplete clinical
+panels</td>
+</tr>
+<tr>
+<td>Author and maintainer</td>
+<td>Huichuan Yu <a href="mailto:yuhch5@mail.sysu.edu.cn" class="email">yuhch5@mail.sysu.edu.cn</a></td>
+</tr>
+<tr>
+<td>License</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>Requires</td>
+<td>Python &gt;=3.10; NumPy &gt;=1.24; pandas &gt;=2.0; SciPy
+&gt;=1.11</td>
+</tr>
+<tr>
+<td>Analysis extra</td>
+<td>lifelines &gt;=0.28; statsmodels &gt;=0.14</td>
+</tr>
+<tr>
+<td>Repository</td>
+<td>https://github.com/hyu020/RESOLVAge</td>
+</tr>
+</tbody>
+</table>
+<p>This manual contains a worked user guide, a complete input
+specification, a statistical model description and a function reference
+organized by Description, Usage, Arguments, Details, Value and
+Examples.</p>
+<h1 data-number="2" id="user-guide"><span class="header-section-number">2</span> User guide</h1>
+<h2 data-number="2.1" id="introduction"><span class="header-section-number">2.1</span> Introduction</h2>
+<p>Routine clinical encounters differ in the laboratory and
+anthropometric measurements they contain. RESOLVAge estimates
+mortality-equivalent physiological age from the observed panel,
+separates physiological age acceleration from measurement support via
+the Information Completeness Index (ICI), and constructs calibrated
+complete-panel reconstruction intervals. This vignette demonstrates
+scoring, organ-axis support, policy-bound sequential assay selection and
+intersection-locked longitudinal analysis on synthetically generated
+records.</p>
+<h2 data-number="2.2" id="installation"><span class="header-section-number">2.2</span> Installation</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="st">&quot;git+https://github.com/hyu020/RESOLVAge.git@v1.0.0&quot;</span></span></code></pre></div>
+<h2 data-number="2.3" id="define-synthetic-observations"><span class="header-section-number">2.3</span> Define synthetic
+observations</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> resolvage <span class="im">import</span> RESOLVAgeEngine</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> resolvage.adapt <span class="im">import</span> START_CBC6, START_TRIAGE, recommend_for_patient</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>patients <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;age&quot;</span>: [<span class="dv">45</span>, <span class="dv">55</span>, <span class="dv">60</span>, <span class="dv">68</span>, <span class="dv">73</span>, <span class="dv">80</span>],</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;sex_female&quot;</span>: [<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>],</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;wbc&quot;</span>: [<span class="fl">5.6</span>, <span class="fl">6.1</span>, <span class="fl">6.8</span>, <span class="fl">7.5</span>, <span class="fl">8.1</span>, <span class="fl">7.0</span>],</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;lymph_pct&quot;</span>: [<span class="dv">33</span>, <span class="dv">30</span>, <span class="dv">28</span>, <span class="dv">25</span>, <span class="dv">24</span>, <span class="dv">27</span>],</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;rdw_cv&quot;</span>: [<span class="fl">12.3</span>, <span class="fl">12.8</span>, <span class="fl">13.1</span>, <span class="fl">13.6</span>, <span class="fl">14.0</span>, <span class="fl">13.8</span>],</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;mcv&quot;</span>: [<span class="dv">88</span>, <span class="dv">90</span>, <span class="dv">91</span>, <span class="dv">92</span>, <span class="dv">90</span>, <span class="dv">94</span>],</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;hemoglobin&quot;</span>: [<span class="fl">13.6</span>, <span class="fl">15.0</span>, <span class="fl">13.7</span>, <span class="fl">14.0</span>, <span class="fl">12.8</span>, <span class="fl">13.1</span>],</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;platelets&quot;</span>: [<span class="dv">250</span>, <span class="dv">235</span>, <span class="dv">240</span>, <span class="dv">220</span>, <span class="dv">215</span>, <span class="dv">205</span>],</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;sbp&quot;</span>: [<span class="dv">115</span>, <span class="dv">122</span>, <span class="dv">128</span>, <span class="dv">135</span>, <span class="dv">140</span>, <span class="dv">138</span>],</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;bmi&quot;</span>: [<span class="dv">23</span>, <span class="dv">25</span>, <span class="dv">26</span>, <span class="dv">27</span>, <span class="dv">28</span>, <span class="dv">26</span>],</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;whtr&quot;</span>: [<span class="fl">.46</span>, <span class="fl">.49</span>, <span class="fl">.51</span>, <span class="fl">.54</span>, <span class="fl">.56</span>, <span class="fl">.53</span>],</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;albumin&quot;</span>: [<span class="dv">45</span>, <span class="dv">44</span>, <span class="dv">43</span>, <span class="dv">42</span>, <span class="dv">40</span>, <span class="dv">41</span>],</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;creatinine&quot;</span>: [<span class="dv">65</span>, <span class="dv">85</span>, <span class="dv">72</span>, <span class="dv">95</span>, <span class="dv">88</span>, <span class="dv">105</span>],</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;glucose&quot;</span>: [<span class="fl">4.9</span>, <span class="fl">5.2</span>, <span class="fl">5.4</span>, <span class="fl">5.8</span>, <span class="fl">6.2</span>, <span class="fl">5.7</span>],</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;alp&quot;</span>: [<span class="dv">60</span>, <span class="dv">68</span>, <span class="dv">72</span>, <span class="dv">80</span>, <span class="dv">85</span>, <span class="dv">78</span>],</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;hdl&quot;</span>: [<span class="fl">1.6</span>, <span class="fl">1.3</span>, <span class="fl">1.5</span>, <span class="fl">1.2</span>, <span class="fl">1.4</span>, <span class="fl">1.2</span>],</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;triglycerides&quot;</span>: [<span class="fl">1.0</span>, <span class="fl">1.3</span>, <span class="fl">1.4</span>, <span class="fl">1.7</span>, <span class="fl">1.8</span>, <span class="fl">1.5</span>],</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;crp&quot;</span>: [<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">2.5</span>, <span class="fl">4.0</span>, <span class="fl">5.0</span>, <span class="fl">3.5</span>],</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>engine <span class="op">=</span> RESOLVAgeEngine.load_default()</span></code></pre></div>
+<p>Supply measurements in the units documented in the input
+specification. Omit absent columns or encode missing values as
+<code>NaN</code>; never substitute zero for unmeasured assays.</p>
+<h2 data-number="2.4" id="score-a-partial-clinical-panel"><span class="header-section-number">2.4</span> Score a partial clinical
+panel</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>partial <span class="op">=</span> patients[[<span class="st">&quot;age&quot;</span>, <span class="st">&quot;sex_female&quot;</span>, <span class="op">*</span>START_TRIAGE]].copy()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> engine.predict(partial)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>scores[[<span class="st">&quot;resolv_age&quot;</span>, <span class="st">&quot;resolv_delta_age&quot;</span>, <span class="st">&quot;resolv_ici&quot;</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;resolv_age_ci95_low&quot;</span>, <span class="st">&quot;resolv_age_ci95_high&quot;</span>]].<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div>
+<p><code>resolv_delta_age</code> reports physiological age minus
+chronological age in years, and
+<code>[resolv_age_ci95_low, resolv_age_ci95_high]</code> reconstructs
+the complete 16-biomarker model score. Adding an assay can move the
+conditional point estimate in either direction while monotonically
+increasing linearized projection information (<code>ICI</code>).</p>
+<h2 data-number="2.5" id="inspect-organ-axis-support"><span class="header-section-number">2.5</span> Inspect organ-axis support</h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>axis_names <span class="op">=</span> [<span class="st">&quot;Imm&quot;</span>, <span class="st">&quot;Heme&quot;</span>, <span class="st">&quot;Metab&quot;</span>, <span class="st">&quot;Renal&quot;</span>, <span class="st">&quot;Soma&quot;</span>]</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>axis_columns <span class="op">=</span> [<span class="ss">f&quot;resolv_delta_</span><span class="sc">{</span>axis<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> axis <span class="kw">in</span> axis_names]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>np.testing.assert_allclose(scores[axis_columns].<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>),</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                           scores[<span class="st">&quot;resolv_delta_age&quot;</span>], atol<span class="op">=</span><span class="fl">1e-12</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>scores[[<span class="st">&quot;resolv_ici_tier&quot;</span>, <span class="st">&quot;n_supported_axes&quot;</span>, <span class="st">&quot;unresolved_axes&quot;</span>]]</span></code></pre></div>
+<p>Axis values are additive mortality-equivalent attributions in years.
+Interpret an individual axis clinically or in multivariable models only
+when at least one direct assay in that axis is observed and its axis
+<code>ICI</code> is at least <code>0.40</code>. Here serum creatinine is
+absent from the triage panel, so <code>Renal</code> is flagged in
+<code>unresolved_axes</code>.</p>
+<h2 data-number="2.6" id="policy-bound-sequential-reflex-recommendations"><span class="header-section-number">2.6</span> Policy-bound sequential reflex
+recommendations</h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>recommendations <span class="op">=</span> engine.recommend_next_assays(patient_row<span class="op">=</span>partial.iloc[<span class="dv">2</span>])</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>recommendations[[<span class="st">&quot;candidate_biomarker&quot;</span>, <span class="st">&quot;added_assays&quot;</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                 <span class="st">&quot;expected_pflip_reduction_per_cost&quot;</span>]]</span></code></pre></div>
+<p>When the observed panel matches one of the 32 NHANES III-calibrated
+configurations in <code>CALIBRATED_POLICIES</code>,
+<code>recommend_for_patient</code> automatically binds the corresponding
+Learn-then-Test threshold (<code>0.21</code> for triage-start binary
+single-analyte evaluation and <code>0.12</code> for EDTA CBC-6 binary
+single-analyte evaluation):</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cbc <span class="op">=</span> patients.loc[<span class="dv">2</span>, [<span class="st">&quot;age&quot;</span>, <span class="st">&quot;sex_female&quot;</span>, <span class="op">*</span>START_CBC6]]</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>decision <span class="op">=</span> recommend_for_patient(engine, cbc)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>{key: decision[key] <span class="cf">for</span> key <span class="kw">in</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a> [<span class="st">&quot;status&quot;</span>, <span class="st">&quot;policy_id&quot;</span>, <span class="st">&quot;p_flip&quot;</span>, <span class="st">&quot;lam_certified&quot;</span>, <span class="st">&quot;certified_stop&quot;</span>]}</span></code></pre></div>
+<p>Custom decision targets, non-standard partial panels or user-supplied
+thresholds return <code>is_certified_policy=False</code> and
+<code>certified_stop=False</code> so exploratory rankings are never
+conflated with NHANES III-calibrated stopping rules.</p>
+<h2 data-number="2.7" id="compare-longitudinal-visits-on-shared-panels"><span class="header-section-number">2.7</span> Compare longitudinal visits on
+shared panels</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>visit0 <span class="op">=</span> patients.assign(sid<span class="op">=</span>np.arange(<span class="bu">len</span>(patients)), calendar<span class="op">=</span><span class="fl">2020.0</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>visit1 <span class="op">=</span> visit0.copy()</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>visit1[<span class="st">&quot;age&quot;</span>] <span class="op">+=</span> <span class="dv">3</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>visit1[<span class="st">&quot;calendar&quot;</span>] <span class="op">+=</span> <span class="dv">3</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>visit1[<span class="st">&quot;sbp&quot;</span>] <span class="op">+=</span> <span class="dv">2</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>visit1[<span class="st">&quot;albumin&quot;</span>] <span class="op">-=</span> <span class="fl">0.5</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>visit1.loc[<span class="dv">0</span>, <span class="st">&quot;crp&quot;</span>] <span class="op">=</span> np.nan</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>pace <span class="op">=</span> engine.compute_longitudinal_pace(visit0, visit1)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>pace[[<span class="st">&quot;sid&quot;</span>, <span class="st">&quot;dt_years&quot;</span>, <span class="st">&quot;shared_biomarker_count&quot;</span>, <span class="st">&quot;shared_reviewable&quot;</span>, <span class="st">&quot;pace_raw_yr_per_yr&quot;</span>]]</span></code></pre></div>
+<p>Each participant is scored across visits strictly on their shared
+observed biomarker intersection, eliminating panel-switch drift by
+construction. <code>pace_raw_yr_per_yr</code> measures annualized change
+in physiological age acceleration (<code>yr/yr</code>); empirical-Bayes
+assay-CV shrinkage requires an adequate cohort sample for substantive
+inference.</p>
+<h2 data-number="2.8" id="session-information"><span class="header-section-number">2.8</span> Session information</h2>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> platform</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> importlib.metadata <span class="im">import</span> version</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> resolvage</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>{<span class="st">&quot;Python&quot;</span>: platform.python_version(), <span class="st">&quot;RESOLVAge&quot;</span>: resolvage.__version__,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a> <span class="op">**</span>{name: version(name) <span class="cf">for</span> name <span class="kw">in</span> [<span class="st">&quot;numpy&quot;</span>, <span class="st">&quot;pandas&quot;</span>, <span class="st">&quot;scipy&quot;</span>]}}</span></code></pre></div>
+<h1 data-number="3" id="input-specification"><span class="header-section-number">3</span> Input specification</h1>
+<p>Each row represents one observation. <code>age</code> is
+chronological age in years and <code>sex_female</code> is 1 for female
+or 0 for male, as encoded in the development model. Both columns are
+required. Assay columns are optional; missing values are encoded as
+<code>NaN</code> or by omitting a column. A row requires at least one
+usable assay for an age estimate. Non-numeric assay entries are treated
+as missing.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Column</th>
+<th>Measurement</th>
+<th>Unit</th>
+<th>Axis</th>
+<th>Model clipping range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wbc</code></td>
+<td>White blood cell count</td>
+<td>10^9/L</td>
+<td>Imm</td>
+<td>0.8-60</td>
+</tr>
+<tr>
+<td><code>lymph_pct</code></td>
+<td>Lymphocytes</td>
+<td>% of white cells</td>
+<td>Imm</td>
+<td>2-85</td>
+</tr>
+<tr>
+<td><code>crp</code></td>
+<td>C-reactive protein</td>
+<td>mg/L</td>
+<td>Imm</td>
+<td>0-200</td>
+</tr>
+<tr>
+<td><code>rdw_cv</code></td>
+<td>Red cell distribution width, coefficient of variation</td>
+<td>%</td>
+<td>Heme</td>
+<td>9.5-32</td>
+</tr>
+<tr>
+<td><code>mcv</code></td>
+<td>Mean corpuscular volume</td>
+<td>fL</td>
+<td>Heme</td>
+<td>55-125</td>
+</tr>
+<tr>
+<td><code>hemoglobin</code></td>
+<td>Hemoglobin</td>
+<td>g/dL</td>
+<td>Heme</td>
+<td>6-21</td>
+</tr>
+<tr>
+<td><code>platelets</code></td>
+<td>Platelet count</td>
+<td>10^9/L</td>
+<td>Heme</td>
+<td>30-800</td>
+</tr>
+<tr>
+<td><code>albumin</code></td>
+<td>Serum albumin</td>
+<td>g/L</td>
+<td>Metab</td>
+<td>20-58</td>
+</tr>
+<tr>
+<td><code>glucose</code></td>
+<td>Blood glucose</td>
+<td>mmol/L</td>
+<td>Metab</td>
+<td>2.2-35</td>
+</tr>
+<tr>
+<td><code>alp</code></td>
+<td>Alkaline phosphatase</td>
+<td>U/L</td>
+<td>Metab</td>
+<td>15-800</td>
+</tr>
+<tr>
+<td><code>hdl</code></td>
+<td>HDL cholesterol</td>
+<td>mmol/L</td>
+<td>Metab</td>
+<td>0.3-4</td>
+</tr>
+<tr>
+<td><code>triglycerides</code></td>
+<td>Triglycerides</td>
+<td>mmol/L</td>
+<td>Metab</td>
+<td>0.2-20</td>
+</tr>
+<tr>
+<td><code>creatinine</code></td>
+<td>Serum creatinine</td>
+<td>micromol/L</td>
+<td>Renal</td>
+<td>25-1200</td>
+</tr>
+<tr>
+<td><code>sbp</code></td>
+<td>Systolic blood pressure</td>
+<td>mmHg</td>
+<td>Soma</td>
+<td>75-240</td>
+</tr>
+<tr>
+<td><code>bmi</code></td>
+<td>Body mass index</td>
+<td>kg/m^2</td>
+<td>Soma</td>
+<td>13-65</td>
+</tr>
+<tr>
+<td><code>whtr</code></td>
+<td>Waist-to-height ratio</td>
+<td>dimensionless</td>
+<td>Soma</td>
+<td>0.30-1.05</td>
+</tr>
+</tbody>
+</table>
+<p>These are numerical clipping limits used by the fitted model, not
+reference intervals or treatment targets. Positive values outside a
+limit are clipped; zero and negative values are missing except that CRP
+can be zero. Missingness is established before clipping. Units must be
+converted before calling the package. For example, hemoglobin in g/L
+must be divided by 10, and albumin in g/dL must be multiplied by 10.</p>
+<p>CRP is historically aligned to the NHANES III detection limit: values
+below 3 mg/L are replaced by 3/sqrt(2) mg/L before transformation.
+Creatinine must use the assay scale appropriate to the model; the
+package does not identify a laboratory’s calibration from the number
+alone.</p>
+<h2 data-number="3.1" id="optional-derived-measurements"><span class="header-section-number">3.1</span> Optional derived
+measurements</h2>
+<p><code>harmonize_physiological_identities</code> fills missing values
+only. A directly recorded target value is retained.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Optional columns</th>
+<th>Derived column</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mch_pg</code>, <code>mchc_g_l</code></td>
+<td><code>mcv</code></td>
+<td>1000 * MCH / MCHC, with positive MCH and MCHC &gt;100 g/L</td>
+</tr>
+<tr>
+<td><code>weight_kg</code>, <code>height_m</code></td>
+<td><code>bmi</code></td>
+<td>weight / height^2, for weight &gt;20 kg and 1.1 &lt; height &lt;2.3
+m</td>
+</tr>
+<tr>
+<td><code>waist_cm</code>, <code>height_m</code></td>
+<td><code>whtr</code></td>
+<td>waist / (100 * height), for 40 &lt; waist &lt;200 cm and 1.1 &lt;
+height &lt;2.3 m</td>
+</tr>
+<tr>
+<td><code>neutrophil_abs</code>, <code>lymphocyte_abs</code>, optional
+<code>monocyte_abs</code></td>
+<td><code>wbc</code>, <code>lymph_pct</code></td>
+<td>Approximate leukocyte reconstruction, using absolute counts in
+10^9/L</td>
+</tr>
+</tbody>
+</table>
+<p>The leukocyte rule uses (neutrophils + lymphocytes + monocytes)/0.97
+when monocytes are available and non-negative, otherwise (neutrophils +
+lymphocytes)/0.91. Lymphocyte percentage is then 100 times the absolute
+lymphocyte count divided by WBC. These fraction assumptions make the
+leukocyte rule an approximation. Disable it with
+<code>allow_leukocyte_conservation=False</code> in <code>predict</code>
+when direct counts are required.</p>
+<h2 data-number="3.2" id="longitudinal-and-outcome-data"><span class="header-section-number">3.2</span> Longitudinal and outcome
+data</h2>
+<p>Longitudinal methods additionally require a participant identifier
+(<code>sid</code> by default) and observation time
+(<code>calendar</code> by default), in years on a common numeric scale.
+Two-visit data must have unique identifiers within each visit. Multiwave
+data must have one row per participant and time.</p>
+<p>Survival methods take positive follow-up time <code>t</code>, event
+indicator <code>e</code> (0 or 1), and optional cluster, weight and
+cause columns. Keep the original assay columns alongside score columns
+when evaluating direct organ support. Cluster identifiers must represent
+the sampling or dependence structure of the analysis.</p>
+<h1 data-number="4" id="model-description"><span class="header-section-number">4</span> Model description</h1>
+<p>RESOLVAge uses a locked physiological state model and bilateral
+proportional-hazards Gompertz mortality model developed once in NHANES
+III (1988–1994). Sex-specific normative trajectories, survey-weighted
+expectation–maximization residual covariance (<code>Sigma</code>) across
+incomplete panels and non-negative bilateral Gompertz slopes were
+estimated in 11,388 adults across 68 derivation clusters (5,160 deaths).
+Disjoint calibration clusters comprised 4,883 adults across 30 clusters
+(1,940 deaths), of whom 3,430 complete 16-biomarker panels across 25
+clusters supplied split-conformal interval multipliers and sequential
+reflex stopping thresholds.</p>
+<h2 data-number="4.1" id="hybrid-conditional-state-architecture-and-age-scale"><span class="header-section-number">4.1</span> Hybrid conditional state
+architecture and age scale</h2>
+<p>Each assay is winsorized to documented numerical limits, transformed
+via its locked link function (<code>log(x)</code>,
+<code>log(x + 0.1)</code> for CRP after mapping values below 3.0 mg/L to
+<code>3/sqrt(2)</code> mg/L, or native linear scale), standardized
+against sex-specific 30–60-year medians and robust dispersion, and
+clipped to <code>[-6, 6]</code>. Positive and negative departures from
+the sex-specific reference trajectory carry separate non-negative
+Gompertz hazard slopes.</p>
+<p>Point-estimate scoring integrates positive and negative departures in
+closed form using exact Gaussian folded-normal first moments under the
+conditional mean <code>mu_{M|O}</code> and conditional covariance
+<code>V_{M|O}</code> given observed assays <code>O</code>. The resulting
+log-hazard predictor is inverted monotonically along sex-specific
+normative reference curves over 18–110 years (a numerical interpolation
+domain rather than a claim of clinical validation at every extreme age).
+Physiological age acceleration (<code>resolv_delta_age</code>) equals
+estimated physiological age minus chronological age.</p>
+<h2 data-number="4.2" id="organ-axis-attributions-and-information-completeness-index-ici"><span class="header-section-number">4.2</span> Organ-axis attributions and
+Information Completeness Index (ICI)</h2>
+<p>Physiological age acceleration is partitioned additively across five
+physiological axes: immune-inflammatory (<code>Imm</code>), hematologic
+(<code>Heme</code>), metabolic-hepatic (<code>Metab</code>), renal
+(<code>Renal</code>) and somatic-hemodynamic (<code>Soma</code>),
+allocating minor grid-interpolation residuals proportionally to
+attributed axis magnitudes so the five axes sum to
+<code>resolv_delta_age</code>. Axis values are mortality-equivalent
+attributions in years from a joint systemic model rather than five
+separately fitted clocks; serum creatinine is the sole direct assay in
+<code>Renal</code>.</p>
+<p>The analytical Information Completeness Index (<code>ICI</code>)
+quantifies the fraction of prior linearized hazard-projection variance
+at the age-55 sex-averaged reference state resolved by the observed
+assay mask <code>O</code>. By Schur-complement positive
+semidefiniteness, neither global <code>ICI</code> nor any organ-axis
+<code>ICI</code> ever decreases when an assay is added. An organ axis is
+marked supported when at least one constituent assay is directly
+observed and axis <code>ICI &gt;= 0.40</code>. <code>High</code>
+measurement support requires global <code>ICI &gt;= 0.65</code> with at
+least four supported axes; <code>Standard</code> precision eligibility
+requires global <code>ICI &gt;= 0.30</code> with at least two supported
+axes; sparser panels are labeled <code>Screening-Only</code>
+(<code>resolv_reviewable = False</code>).</p>
+<h2 data-number="4.3" id="full-panel-reconstruction-intervals-and-baseline-hazard-calibration"><span class="header-section-number">4.3</span> Full-panel reconstruction
+intervals and baseline-hazard calibration</h2>
+<p>Around each partial-panel score (<code>k = |O| &lt; 16</code>),
+RESOLVAge constructs nominal 95% split-conformal reconstruction
+intervals for the individual’s complete 16-biomarker model score using
+256 scrambled-Sobol draws from a conditional multivariate Student-t
+reference (<code>nu = 5</code>; Ding, 2016) with Mahalanobis squared
+distance <code>d_O</code>. Conditional dispersion inflates
+proportionally when <code>d_O &gt; k</code> and retains a conservative
+variance floor at <code>V_{M|O} * (nu + k - 2) / (nu + k)</code>
+whenever <code>d_O &lt;= k</code>. Raw half-widths (with a 0.05-year
+grid floor) are scaled by finite-sample split-conformal order statistics
+(Lei et al., 2018) estimated in the 25 held-out NHANES III calibration
+clusters, including asymmetric lower/upper tail multipliers for
+nine-marker and creatinine-omitted masks (<code>conformal.py</code>
+preserves the exact unclipped draw scale used when locking
+<code>RESOLVAge_Conformal.json</code>, whereas adaptive preposterior and
+organ-breadth draws in <code>adapt.py</code> and <code>laws.py</code>
+clip simulated coordinates to <code>[-6, 6]</code>). Complete
+16-biomarker panels have zero reconstruction uncertainty
+(<code>width = 0</code>), which reflects absence of missing-assay
+uncertainty rather than absence of biological or analytical variation.
+<code>resolv_sd_years</code> reports interval width divided by
+<code>3.92</code> as a scale summary.</p>
+<p>Absolute mortality risk at horizon <code>h</code> evaluates
+<code>1 - exp(-H(h))</code> under the Gompertz cumulative hazard
+<code>H(h) = exp(b + delta_0 + eta) * (exp(Gamma * h) - 1) / Gamma</code>.
+By default (<code>baseline_log_hazard_offset = 0.0</code>), risks
+reflect 1988–1994 NHANES III background mortality. When transporting
+absolute risk predictions to populations or eras with different
+background mortality, <code>fit_baseline_hazard_offset</code> estimates
+the 1-degree-of-freedom local log-hazard offset <code>delta_0</code>
+(<code>calibration-in-the-large</code>) without altering any biomarker
+weight, physiological age or relative hazard ranking.</p>
+<h2 data-number="4.4" id="policy-bound-sequential-reflex-testing-resolvage-adapt"><span class="header-section-number">4.4</span> Policy-bound sequential reflex
+testing (<code>RESOLVAge-Adapt</code>)</h2>
+<p><code>RESOLVAge-Adapt</code> uses 256 variance-floored,
+<code>[-6, 6]</code>-clipped conditional Student-t draws
+(<code>nu = 5</code>) to estimate the probability (<code>p_flip</code>)
+that measuring all remaining assays would alter a prespecified
+complete-panel classification, and ranks candidate assays or clinical
+order bundles by expected disagreement reduction per unit cost.</p>
+<p>Along the fixed candidate grid
+<code>0 = lambda_0 &lt; lambda_1 &lt; ... &lt; lambda_M = 0.50</code>,
+fixed-sequence Learn-then-Test calibration (Bates et al., 2021;
+Angelopoulos et al., 2025) tests
+<code>H_{0,m}: R(lambda_m) &gt;= alpha</code>
+(<code>alpha = 0.05</code>) at level <code>delta = 0.05</code> using
+<code>p_m = max(p_{m,binom}, p_{m,cluster})</code>, combining the exact
+binomial test with the one-sided <code>(G - 1)</code>-df Student-t test
+on cluster-level excess disagreement sums across <code>G = 25</code>
+held-out NHANES III clusters. Fixed-sequence testing controls familywise
+error without requiring individual trajectories to be monotone; if the
+initial candidate fails (<code>p_0 &gt; delta</code>),
+<code>learn_then_test</code> returns <code>certified=False</code> and
+<code>lam=None</code> with fallback to complete 16-biomarker
+measurement. Evaluation helpers distinguish the zero-threshold stopping
+rule (<code>lambda=0, zero estimated flip</code>, where finite draws can
+yield zero estimated flip probability prior to 16 items) from forced
+16-biomarker measurement (<code>full_16_marker_panel</code>). Because
+the 25-cluster Student-t component is a finite-cluster approximation
+that can exhibit mild right-skew inflation immediately adjacent to the
+5% boundary under high intracluster correlation, local concordance
+auditing is recommended before operational deployment.</p>
+<p>In <code>recommend_for_patient</code> and the offline HTML
+calculator, certified stopping flags
+(<code>is_certified_policy=True</code>) are bound strictly to the 32
+NHANES III-calibrated policy combinations in
+<code>CALIBRATED_POLICIES</code> (matching starting panel, ordering
+unit, decision target, selector, default unit costs, sampling settings,
+zero baseline offset and locked model digest, including verification
+that intermediate panels follow the policy’s acquisition path). Records
+without usable biomarkers return
+<code>status=&quot;insufficient_data&quot;</code>, and non-standard panels or
+custom targets/thresholds return <code>is_certified_policy=False</code>
+(<code>certified_stop=False</code>) as exploratory guidance.</p>
+<h2 data-number="4.5" id="supported-axis-survival-and-competing-risks-inference-resolvage.laws"><span class="header-section-number">4.5</span> Supported-axis survival and
+competing-risks inference (<code>resolvage.laws</code>)</h2>
+<p>Multivariable outcome functions fold unsupported axes into
+<code>resolv_delta_unresolved</code>, extract full cluster-sandwich
+covariance matrices for per-axis standard errors, equality-of-slopes
+Wald tests and REML/Hartung–Knapp pooling, and fit a strictly nested
+six-model cause-stratified Efron partial-likelihood Lunn–McNeil
+hierarchy (<code>M_0 -&gt; M_W_mag -&gt; M_W_full</code> and
+<code>M_W_mag -&gt; M_H_mag -&gt; M_H_mag_W_comp -&gt; M_H_full</code>;
+Lunn &amp; McNeil, 1995) with warm-started optimization and explicit
+convergence diagnostics.</p>
+<h2 data-number="4.6" id="numerical-assets"><span class="header-section-number">4.6</span> Numerical assets</h2>
+<p><code>RESOLVAge_Model.json</code> and
+<code>RESOLVAge_Conformal.json</code> store the locked NHANES III
+parameters and conformal multipliers, verified against their SHA-256
+digests on every load. Examples and test fixtures contain synthetically
+generated records only.</p>
+<h2 data-number="4.7" id="references"><span class="header-section-number">4.7</span> References</h2>
+<ol type="1">
+<li><p>Gompertz B (1825). On the nature of the function expressive of
+the law of human mortality. <em>Philosophical Transactions of the Royal
+Society of London</em> 115:513-583.
+https://doi.org/10.1098/rstl.1825.0026</p></li>
+<li><p>Lunn M, McNeil D (1995). Applying Cox regression to competing
+risks. <em>Biometrics</em> 51:524-532.
+https://doi.org/10.2307/2532940</p></li>
+<li><p>Ding P (2016). On the conditional distribution of the
+multivariate t distribution. <em>The American Statistician</em>
+70:293-295. https://doi.org/10.1080/00031305.2016.1164756</p></li>
+<li><p>Lei J, G’Sell M, Rinaldo A, Tibshirani RJ, Wasserman L (2018).
+Distribution-free predictive inference for regression. <em>Journal of
+the American Statistical Association</em> 113:1094-1111.
+https://doi.org/10.1080/01621459.2017.1307116</p></li>
+<li><p>Bates S, Angelopoulos A, Lei L, Malik J, Jordan M (2021).
+Distribution-free, risk-controlling prediction sets. <em>Journal of the
+ACM</em> 68:1-34. https://doi.org/10.1145/3478535</p></li>
+<li><p>Angelopoulos AN, Bates S, Candès EJ, Jordan MI, Lei L (2025).
+Learn then test: Calibrating predictive algorithms to achieve risk
+control. <em>Annals of Applied Statistics</em> 19:1641-1662.
+https://doi.org/10.1214/24-AOAS1998</p></li>
+<li><p>National Center for Health Statistics. NHANES III data and
+documentation.
+https://wwwn.cdc.gov/nchs/nhanes/nhanes3/default.aspx</p></li>
+</ol>
+<h1 data-number="5" id="function-reference"><span class="header-section-number">5</span> Function reference</h1>
+<h2 data-number="5.1" id="resolvageengine"><span class="header-section-number">5.1</span> RESOLVAgeEngine</h2>
+<h3 data-number="5.1.1" id="description"><span class="header-section-number">5.1.1</span> Description</h3>
+<p>Load the SHA-256-locked physiological age model and conformal
+calibrator for partial-panel scoring, complete-panel interval
+reconstruction, organ attribution, baseline-hazard recalibration,
+sequential assay selection and longitudinal analysis.</p>
+<h3 data-number="5.1.2" id="usage"><span class="header-section-number">5.1.2</span> Usage</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> resolvage <span class="im">import</span> RESOLVAgeEngine</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>engine <span class="op">=</span> RESOLVAgeEngine.load_default()</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>engine <span class="op">=</span> RESOLVAgeEngine.load(model_path<span class="op">=</span><span class="va">None</span>, calibration_path<span class="op">=</span><span class="va">None</span>)</span></code></pre></div>
+<h3 data-number="5.1.3" id="arguments"><span class="header-section-number">5.1.3</span> Arguments</h3>
+<p><code>model_path</code>: Optional path to
+<code>RESOLVAge_Model.json</code>. Defaults to the asset distributed
+inside <code>resolvage/models/</code>.</p>
+<p><code>calibration_path</code>: Optional path to
+<code>RESOLVAge_Conformal.json</code>. Defaults to the calibration asset
+beside the model.</p>
+<h3 data-number="5.1.4" id="details"><span class="header-section-number">5.1.4</span> Details</h3>
+<p>Both JSON files are verified against their locked SHA-256
+cryptographic digests on every load (<code>engine.model_sha256</code>
+and <code>engine.calibration_sha256</code>). Loading uses no network
+connection and performs no parameter refitting. Fitted parameters are
+available on <code>engine.model</code>, and <code>engine.info</code>
+evaluates analytical Information Completeness Index (<code>ICI</code>)
+projections.</p>
+<h3 data-number="5.1.5" id="value"><span class="header-section-number">5.1.5</span> Value</h3>
+<p>A <code>RESOLVAgeEngine</code> instance with the locked NHANES III
+model and split-conformal interval calibrator loaded.</p>
+<h3 data-number="5.1.6" id="examples"><span class="header-section-number">5.1.6</span> Examples</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> resolvage <span class="im">import</span> RESOLVAgeEngine</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>engine <span class="op">=</span> RESOLVAgeEngine.load_default()</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(engine.feature_names), engine.baseline_log_hazard_offset</span></code></pre></div>
+<h3 data-number="5.1.7" id="see-also"><span class="header-section-number">5.1.7</span> See Also</h3>
+<p><code>predict</code>, <code>fit_baseline_hazard_offset</code>,
+<code>score_arrays</code>, <code>recommend_next_assays</code>.</p>
+<h2 data-number="5.2" id="predict"><span class="header-section-number">5.2</span> predict</h2>
+<h3 data-number="5.2.1" id="description-1"><span class="header-section-number">5.2.1</span> Description</h3>
+<p>Score observations in native clinical units while preserving the
+input <code>DataFrame</code> index.</p>
+<h3 data-number="5.2.2" id="usage-1"><span class="header-section-number">5.2.2</span> Usage</h3>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>engine.predict(df, age_col<span class="op">=</span><span class="st">&quot;age&quot;</span>, sex_female_col<span class="op">=</span><span class="st">&quot;sex_female&quot;</span>,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>               min_observed_biomarkers<span class="op">=</span><span class="dv">1</span>, horizons_years<span class="op">=</span>(<span class="fl">4.</span>, <span class="fl">5.</span>, <span class="fl">10.</span>),</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>               uncertainty_mode<span class="op">=</span><span class="st">&quot;student_t_qmc&quot;</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>               allow_leukocyte_conservation<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>               baseline_log_hazard_offset<span class="op">=</span><span class="va">None</span>)</span></code></pre></div>
+<h3 data-number="5.2.3" id="arguments-1"><span class="header-section-number">5.2.3</span> Arguments</h3>
+<p><code>df</code>: A pandas <code>DataFrame</code>, one observation per
+row, in the clinical units listed in the input specification.</p>
+<p><code>age_col</code>, <code>sex_female_col</code>: Demographic column
+names (<code>sex_female</code> is <code>1</code> for female and
+<code>0</code> for male).</p>
+<p><code>min_observed_biomarkers</code>: Minimum number of usable assays
+per row (<code>&gt;= 1</code>). Rows with missing demographics or fewer
+usable assays return <code>NaN</code> score fields.</p>
+<p><code>horizons_years</code>: Sequence of positive finite follow-up
+horizons in years for absolute Gompertz mortality risk output. Pass
+<code>()</code> to omit risk columns.</p>
+<p><code>uncertainty_mode</code>: One of <code>&quot;student_t_qmc&quot;</code>
+(computes split-conformal 95% complete-panel reconstruction intervals),
+<code>&quot;exact_second_moment&quot;</code> or <code>&quot;none&quot;</code> (skips
+interval simulation while returning identical closed-form point
+scores).</p>
+<p><code>allow_leukocyte_conservation</code>: Enable optional leukocyte
+reconstruction from absolute neutrophil and lymphocyte counts when
+direct WBC or lymphocyte percentage is unrecorded.</p>
+<p><code>baseline_log_hazard_offset</code>: Optional finite scalar
+log-hazard shift (<code>delta_0</code>) for absolute risk calculation.
+Defaults to <code>engine.baseline_log_hazard_offset</code>
+(<code>0.0</code> for frozen NHANES III baseline mortality).</p>
+<h3 data-number="5.2.4" id="value-1"><span class="header-section-number">5.2.4</span> Value</h3>
+<p>A <code>DataFrame</code> containing the columns below (plus
+<code>resolv_risk_&lt;h&gt;y</code> for each requested horizon):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resolv_age</code></td>
+<td>Mortality-equivalent physiological age, years</td>
+</tr>
+<tr>
+<td><code>resolv_delta_age</code></td>
+<td>Physiological age minus chronological age, years</td>
+</tr>
+<tr>
+<td><code>resolv_lp</code></td>
+<td>Log-hazard predictor relative to age-45 female reference</td>
+</tr>
+<tr>
+<td><code>resolv_age_ci95_low</code>,
+<code>resolv_age_ci95_high</code></td>
+<td>Calibrated 95% complete-panel reconstruction bounds, years</td>
+</tr>
+<tr>
+<td><code>resolv_sd_years</code></td>
+<td>Reconstruction interval width divided by 3.92</td>
+</tr>
+<tr>
+<td><code>resolv_ici</code></td>
+<td>Global Information Completeness Index (<code>0</code> to
+<code>1</code>)</td>
+</tr>
+<tr>
+<td><code>resolv_observed_count</code></td>
+<td>Number of usable model assays after harmonization</td>
+</tr>
+<tr>
+<td><code>ici_Imm</code>, <code>ici_Heme</code>, <code>ici_Metab</code>,
+<code>ici_Renal</code>, <code>ici_Soma</code></td>
+<td>Organ-axis Information Completeness Index</td>
+</tr>
+<tr>
+<td><code>resolv_delta_Imm</code>, <code>resolv_delta_Heme</code>,
+<code>resolv_delta_Metab</code>, <code>resolv_delta_Renal</code>,
+<code>resolv_delta_Soma</code></td>
+<td>Additive organ-axis contributions summing to
+<code>resolv_delta_age</code>, years</td>
+</tr>
+<tr>
+<td><code>n_supported_axes</code></td>
+<td>Number of axes with <code>ICI &gt;= 0.40</code> and a directly
+observed assay</td>
+</tr>
+<tr>
+<td><code>unresolved_axes</code></td>
+<td>Comma-separated unsupported axes</td>
+</tr>
+<tr>
+<td><code>resolv_ici_tier</code></td>
+<td><code>High</code>, <code>Standard</code> or
+<code>Screening-Only</code></td>
+</tr>
+<tr>
+<td><code>resolv_reviewable</code></td>
+<td><code>True</code> for <code>High</code> or <code>Standard</code>
+precision eligibility</td>
+</tr>
+<tr>
+<td><code>resolv_dominant_ageotype</code></td>
+<td>Leading supported axis (<code>&gt;= 1.5</code> years),
+<code>Balanced</code> or <code>Unresolved-Axis</code></td>
+</tr>
+<tr>
+<td><code>resolv_organ_dispersion</code></td>
+<td>Standard deviation across the five axis contributions</td>
+</tr>
+<tr>
+<td><code>resolv_mahalanobis_d2</code></td>
+<td>Observed-state squared Mahalanobis distance</td>
+</tr>
+<tr>
+<td><code>resolv_risk_5y</code></td>
+<td>Example Gompertz absolute mortality risk at 5 years</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="5.2.5" id="examples-1"><span class="header-section-number">5.2.5</span> Examples</h3>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>patient <span class="op">=</span> pd.DataFrame([{<span class="st">&quot;age&quot;</span>: <span class="dv">60</span>, <span class="st">&quot;sex_female&quot;</span>: <span class="dv">1</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>                         <span class="st">&quot;wbc&quot;</span>: <span class="fl">6.1</span>, <span class="st">&quot;mcv&quot;</span>: <span class="dv">90</span>, <span class="st">&quot;albumin&quot;</span>: <span class="dv">43</span>}])</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> engine.predict(patient, horizons_years<span class="op">=</span>(<span class="fl">5.</span>, <span class="fl">10.</span>))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>scores[[<span class="st">&quot;resolv_age&quot;</span>, <span class="st">&quot;resolv_delta_age&quot;</span>, <span class="st">&quot;resolv_ici&quot;</span>]]</span></code></pre></div>
+<h3 data-number="5.2.6" id="see-also-1"><span class="header-section-number">5.2.6</span> See Also</h3>
+<p><code>fit_baseline_hazard_offset</code>,
+<code>harmonize_physiological_identities</code>,
+<code>transforms</code>, <code>score_arrays</code>.</p>
+<h2 data-number="5.3" id="fit_baseline_hazard_offset"><span class="header-section-number">5.3</span> fit_baseline_hazard_offset</h2>
+<h3 data-number="5.3.1" id="description-2"><span class="header-section-number">5.3.1</span> Description</h3>
+<p>Estimate the 1-degree-of-freedom local baseline log-hazard offset
+(<code>calibration-in-the-large</code>) in a target survival cohort
+while keeping all 16 biomarker weights, physiological ages and relative
+hazard rankings strictly locked.</p>
+<h3 data-number="5.3.2" id="usage-2"><span class="header-section-number">5.3.2</span> Usage</h3>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>engine.fit_baseline_hazard_offset(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    df, duration_col<span class="op">=</span><span class="st">&quot;t&quot;</span>, event_col<span class="op">=</span><span class="st">&quot;e&quot;</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    age_col<span class="op">=</span><span class="st">&quot;age&quot;</span>, sex_female_col<span class="op">=</span><span class="st">&quot;sex_female&quot;</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    weights_col<span class="op">=</span><span class="va">None</span>, allow_leukocyte_conservation<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    inplace<span class="op">=</span><span class="va">False</span>)</span></code></pre></div>
+<h3 data-number="5.3.3" id="arguments-2"><span class="header-section-number">5.3.3</span> Arguments</h3>
+<p><code>df</code>: Cohort <code>DataFrame</code> containing native-unit
+biomarkers, demographics, positive follow-up duration and binary event
+status (<code>0</code> or <code>1</code>).</p>
+<p><code>duration_col</code>, <code>event_col</code>: Follow-up time
+(years) and event-indicator columns.</p>
+<p><code>age_col</code>, <code>sex_female_col</code>: Demographic
+columns.</p>
+<p><code>weights_col</code>: Optional positive sampling or
+inverse-probability weights.</p>
+<p><code>allow_leukocyte_conservation</code>: Passed to
+<code>predict</code>.</p>
+<p><code>inplace</code>: When <code>True</code>, updates
+<code>engine.baseline_log_hazard_offset</code> in place.</p>
+<h3 data-number="5.3.4" id="value-2"><span class="header-section-number">5.3.4</span> Value</h3>
+<p>A dictionary containing <code>baseline_log_hazard_offset</code>
+(<code>delta_0</code> estimate), <code>se</code>, <code>n</code>,
+<code>observed_events</code>, <code>expected_events_frozen</code> and
+<code>eo_ratio_frozen</code>.</p>
+<h2 data-number="5.4" id="transforms-and-score_arrays"><span class="header-section-number">5.4</span> transforms and
+score_arrays</h2>
+<h3 data-number="5.4.1" id="description-3"><span class="header-section-number">5.4.1</span> Description</h3>
+<p>Transform native-unit assay tables once and score numerical arrays
+directly for batch masking, calibration replay or simulation
+studies.</p>
+<h3 data-number="5.4.2" id="usage-3"><span class="header-section-number">5.4.2</span> Usage</h3>
+<div class="sourceCode" id="cb14"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> resolvage.engine <span class="im">import</span> FEATURES, transforms</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> transforms(frame, allow_proxy<span class="op">=</span><span class="va">True</span>, crp_alignment<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>engine.score_arrays(y, age, sex, horizons<span class="op">=</span>(),</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>                    raw_interval<span class="op">=</span><span class="va">False</span>, interval<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>                    baseline_log_hazard_offset<span class="op">=</span><span class="va">None</span>)</span></code></pre></div>
+<h3 data-number="5.4.3" id="arguments-3"><span class="header-section-number">5.4.3</span> Arguments</h3>
+<p><code>frame</code>: <code>DataFrame</code> in native clinical
+units.</p>
+<p><code>allow_proxy</code>: Enable optional leukocyte conservation
+rule.</p>
+<p><code>crp_alignment</code>: Apply historical 3.0 mg/L CRP
+detection-limit alignment (<code>3/sqrt(2)</code> mg/L below 3.0 mg/L).
+Keep <code>True</code> for standard locked scoring.</p>
+<p><code>y</code>: Float array of shape <code>(n, 16)</code> in
+<code>FEATURES</code> order containing transformed values and
+<code>NaN</code> for absent assays.</p>
+<p><code>age</code>, <code>sex</code>: Length-<code>n</code> numerical
+arrays (<code>sex</code> is the female indicator). Callers must ensure
+finite demographic values.</p>
+<p><code>horizons</code>: Positive finite risk horizons in years.</p>
+<p><code>raw_interval</code>: Include uncalibrated conditional Student-t
+half-widths as <code>raw_halfwidth</code>.</p>
+<p><code>interval</code>: Compute split-conformal 95% complete-panel
+reconstruction bounds.</p>
+<p><code>baseline_log_hazard_offset</code>: Optional finite scalar
+baseline log-hazard shift.</p>
+<h3 data-number="5.4.4" id="value-3"><span class="header-section-number">5.4.4</span> Value</h3>
+<p><code>transforms</code> returns an <code>(n, 16)</code> float array.
+<code>score_arrays</code> returns a dictionary of NumPy arrays matching
+the columns of <code>predict</code>.</p>
+<h2 data-number="5.5" id="harmonize_physiological_identities"><span class="header-section-number">5.5</span>
+harmonize_physiological_identities</h2>
+<h3 data-number="5.5.1" id="description-4"><span class="header-section-number">5.5.1</span> Description</h3>
+<p>Fill missing <code>mcv</code>, <code>bmi</code> and <code>whtr</code>
+via exact physical identities, with optional approximate reconstruction
+of <code>wbc</code> and <code>lymph_pct</code> from absolute
+differential counts.</p>
+<h3 data-number="5.5.2" id="usage-4"><span class="header-section-number">5.5.2</span> Usage</h3>
+<div class="sourceCode" id="cb15"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> resolvage <span class="im">import</span> harmonize_physiological_identities</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>harmonize_physiological_identities(df, allow_leukocyte_conservation<span class="op">=</span><span class="va">True</span>)</span></code></pre></div>
+<h3 data-number="5.5.3" id="value-4"><span class="header-section-number">5.5.3</span> Value</h3>
+<p>A copy of <code>df</code> with eligible missing target columns
+populated; directly recorded values are never overwritten.</p>
+<h2 data-number="5.6" id="recommend_next_assays-and-recommend_next_bundles"><span class="header-section-number">5.6</span> recommend_next_assays and
+recommend_next_bundles</h2>
+<h3 data-number="5.6.1" id="description-5"><span class="header-section-number">5.6.1</span> Description</h3>
+<p>Rank candidate next assays or clinical bundles. With
+<code>patient_row</code>, rankings use patient-specific preposterior
+decision-disagreement reduction (<code>RESOLVAge-Adapt</code>); without
+<code>patient_row</code>, rankings use pattern-level Schur
+<code>ICI</code> gain.</p>
+<h3 data-number="5.6.2" id="usage-5"><span class="header-section-number">5.6.2</span> Usage</h3>
+<div class="sourceCode" id="cb16"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>engine.recommend_next_assays(observed_biomarkers<span class="op">=</span>(), top_k<span class="op">=</span><span class="dv">5</span>,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>                             patient_row<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>engine.recommend_next_bundles(observed_biomarkers<span class="op">=</span>(), bundles<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>                              patient_row<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div>
+<h3 data-number="5.6.3" id="arguments-4"><span class="header-section-number">5.6.3</span> Arguments</h3>
+<p><code>observed_biomarkers</code>: Sequence of observed assay names
+for pattern-level ranking (ignored when <code>patient_row</code> is
+supplied).</p>
+<p><code>top_k</code>: Maximum number of single-assay rows returned.</p>
+<p><code>patient_row</code>: One-row <code>DataFrame</code>,
+<code>Series</code> or <code>dict</code> in native clinical units
+including <code>age</code> and <code>sex_female</code>.</p>
+<p><code>bundles</code>: Mapping from bundle name to assay-name sequence
+(<code>CLINICAL_UNITS</code> by default when <code>patient_row</code> is
+supplied; <code>CLINICAL_BUNDLES</code> otherwise).</p>
+<p><code>kwargs</code>: Forwarded to <code>recommend_for_patient</code>
+(<code>target</code>, <code>lam_certified</code>, <code>costs</code>,
+<code>n_draws</code>, <code>seed</code>, <code>student_t</code>,
+<code>selector</code>, <code>start_panel</code>).</p>
+<h3 data-number="5.6.4" id="value-5"><span class="header-section-number">5.6.4</span> Value</h3>
+<p>A ranked <code>DataFrame</code>. When <code>patient_row</code> is
+supplied, <code>DataFrame.attrs</code> stores <code>status</code>,
+<code>policy_id</code>, <code>is_certified_policy</code>,
+<code>p_flip</code>, <code>lam_certified</code>,
+<code>lam_threshold</code>, <code>certified_stop</code> and
+<code>advisory_stop</code>.</p>
+<h2 data-number="5.7" id="decisiontarget-and-recommend_for_patient"><span class="header-section-number">5.7</span> DecisionTarget and
+recommend_for_patient</h2>
+<h3 data-number="5.7.1" id="description-6"><span class="header-section-number">5.7.1</span> Description</h3>
+<p>Specify a validated classification target and compute policy-bound
+stopping status and candidate measurement rankings for a single patient
+record.</p>
+<h3 data-number="5.7.2" id="usage-6"><span class="header-section-number">5.7.2</span> Usage</h3>
+<div class="sourceCode" id="cb17"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> resolvage.adapt <span class="im">import</span> CALIBRATED_POLICIES, DecisionTarget, recommend_for_patient</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> DecisionTarget(kind<span class="op">=</span><span class="st">&quot;delta_age&quot;</span>, thresholds<span class="op">=</span>(<span class="fl">5.0</span>,), horizon<span class="op">=</span><span class="fl">10.0</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>recommend_for_patient(engine, patient_row, target<span class="op">=</span>target, lam_certified<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>                      units<span class="op">=</span><span class="va">None</span>, costs<span class="op">=</span><span class="va">None</span>, n_draws<span class="op">=</span><span class="dv">256</span>, seed<span class="op">=</span><span class="dv">51231</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>                      student_t<span class="op">=</span><span class="va">True</span>, selector<span class="op">=</span><span class="st">&quot;decision&quot;</span>, start_panel<span class="op">=</span><span class="va">None</span>)</span></code></pre></div>
+<h3 data-number="5.7.3" id="arguments-5"><span class="header-section-number">5.7.3</span> Arguments</h3>
+<p><code>kind</code>: <code>&quot;delta_age&quot;</code> or <code>&quot;risk&quot;</code>
+(validated at initialization).</p>
+<p><code>thresholds</code>: Non-empty strictly increasing tuple of
+finite boundaries (<code>(5.0,)</code> for binary elevated age
+acceleration; <code>(-5.0, 5.0)</code> for three-class stratification;
+strictly within <code>(0, 1)</code> when <code>kind=&quot;risk&quot;</code>).</p>
+<p><code>horizon</code>: Positive finite follow-up horizon in years when
+<code>kind=&quot;risk&quot;</code>.</p>
+<p><code>engine</code>, <code>patient_row</code>: Loaded
+<code>RESOLVAgeEngine</code> and one native-unit record.</p>
+<p><code>lam_certified</code>: Optional threshold in
+<code>[0, 1]</code>. Leave <code>None</code> (default) to resolve the
+exact threshold automatically from <code>CALIBRATED_POLICIES</code> when
+the panel and configuration match one of the 32 NHANES III-calibrated
+policies.</p>
+<p><code>units</code>, <code>costs</code>, <code>n_draws</code>,
+<code>seed</code>, <code>student_t</code>, <code>selector</code>:
+Acquisition-unit map, unit costs, power-of-two Sobol draw count, seed,
+Student-t toggle and acquisition rule (<code>&quot;decision&quot;</code>,
+<code>&quot;mse&quot;</code>, <code>&quot;schur&quot;</code> or <code>&quot;random&quot;</code>).</p>
+<p><code>start_panel</code>: Optional <code>&quot;triage&quot;</code> or
+<code>&quot;cbc6&quot;</code> to disambiguate the intended starting policy when
+additional reflex measurements have already been collected.</p>
+<h3 data-number="5.7.4" id="value-6"><span class="header-section-number">5.7.4</span> Value</h3>
+<p>A dictionary containing:</p>
+<ul>
+<li><code>status</code>: <code>&quot;insufficient_data&quot;</code> (no usable
+biomarker), <code>&quot;certified_stop&quot;</code>,
+<code>&quot;certified_reflex&quot;</code>, <code>&quot;advisory_ranking_only&quot;</code>,
+<code>&quot;uncalibrated_custom_stop&quot;</code> or
+<code>&quot;uncalibrated_custom_reflex&quot;</code>.</li>
+<li><code>policy_id</code>, <code>is_certified_policy</code>: Matched
+NHANES III policy identifier (e.g.
+<code>&quot;triage_single_binary_decision&quot;</code> or
+<code>&quot;cbc6_single_binary_decision&quot;</code>) and boolean certification
+indicator.</li>
+<li><code>lam_certified</code>, <code>certified_stop</code>: Populated
+only when <code>is_certified_policy=True</code>; otherwise
+<code>None</code> and <code>False</code> so uncalibrated configurations
+never claim certification.</li>
+<li><code>lam_threshold</code>, <code>advisory_stop</code>: Active
+threshold and stop indicator for custom thresholds.</li>
+<li><code>resolv_age</code>, <code>resolv_delta_age</code>,
+<code>resolv_ici</code>, <code>resolv_reviewable</code>,
+<code>observed_assays</code>, <code>decision_value</code>,
+<code>decision_class</code>, <code>p_flip</code> and
+<code>recommendations</code> (<code>DataFrame</code>).</li>
+</ul>
+<h2 data-number="5.8" id="adaptivetester-learn_then_test-and-evaluation-helpers"><span class="header-section-number">5.8</span> AdaptiveTester, learn_then_test
+and evaluation helpers</h2>
+<h3 data-number="5.8.1" id="description-7"><span class="header-section-number">5.8.1</span> Description</h3>
+<p>Replay sequential assay-acquisition trajectories on complete panels,
+calibrate stopping thresholds via cluster-aware fixed-sequence
+Learn-then-Test, and compare operating characteristics.</p>
+<h3 data-number="5.8.2" id="usage-7"><span class="header-section-number">5.8.2</span> Usage</h3>
+<div class="sourceCode" id="cb18"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> resolvage.adapt <span class="im">import</span> (</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    AdaptiveTester, START_TRIAGE, learn_then_test, stop_at,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    evaluate, evaluate_full_panel, evaluate_subgroups,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    frontier, run_certified_comparison,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>tester <span class="op">=</span> AdaptiveTester(engine, units<span class="op">=</span>units, costs<span class="op">=</span>{}, target<span class="op">=</span>target,</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>                        n_draws<span class="op">=</span><span class="dv">256</span>, seed<span class="op">=</span><span class="dv">51231</span>, chunk<span class="op">=</span><span class="dv">256</span>,</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>                        selector<span class="op">=</span><span class="st">&quot;decision&quot;</span>, student_t<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>traj <span class="op">=</span> tester.trajectories(y_full, age, sex, start<span class="op">=</span>START_TRIAGE, max_steps<span class="op">=</span><span class="dv">32</span>)</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>ltt <span class="op">=</span> learn_then_test(traj, alpha<span class="op">=</span><span class="fl">0.05</span>, delta<span class="op">=</span><span class="fl">0.05</span>, clusters<span class="op">=</span><span class="va">None</span>, lambdas<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>stop_at(traj, lam, strict<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>evaluate(traj, lam, label)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>evaluate_full_panel(traj, label<span class="op">=</span><span class="st">&quot;full_16_marker_panel&quot;</span>)</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>evaluate_subgroups(traj, lam, meta_df, group_cols)</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>frontier(traj, lambdas<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>run_certified_comparison(engine, y_cal, age_cal, sex_cal,</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>                         y_test, age_test, sex_test, target, ...)</span></code></pre></div>
+<h3 data-number="5.8.3" id="details-1"><span class="header-section-number">5.8.3</span> Details</h3>
+<p><code>learn_then_test</code> tests candidate thresholds sequentially
+from smallest to largest, halting at the first
+<code>p_value &gt; delta</code>. It returns <code>lam</code>
+(<code>float</code> or <code>None</code>), <code>certified</code>
+(<code>bool</code>), <code>fallback_policy</code> (<code>None</code> or
+<code>&quot;full_16_marker_panel&quot;</code>), <code>path</code>
+(<code>DataFrame</code>), <code>alpha</code> and <code>delta</code>.
+When the initial candidate fails, <code>certified</code> is
+<code>False</code> and <code>lam</code> is <code>None</code>.</p>
+<p><code>run_certified_comparison</code> reports certified stopping
+policies (falling back to <code>evaluate_full_panel</code> if
+<code>certified=False</code>), distinguishes
+<code>lambda=0, zero estimated flip</code> from forced complete
+16-biomarker measurement
+(<code>full_16_marker_panel (forced complete panel)</code>), and returns
+<code>(summary_df, paths_df, test_trajectories)</code>.</p>
+<h2 data-number="5.9" id="longitudinal-methods"><span class="header-section-number">5.9</span> Longitudinal methods</h2>
+<h3 data-number="5.9.1" id="usage-8"><span class="header-section-number">5.9.1</span> Usage</h3>
+<div class="sourceCode" id="cb19"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>engine.compute_longitudinal_pace(df_wave0, df_wave1, id_col<span class="op">=</span><span class="st">&quot;sid&quot;</span>,</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>                                 time_col<span class="op">=</span><span class="st">&quot;calendar&quot;</span>, assay_cvs<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>engine.estimate_technical_error_variance(df_reference, panel_biomarkers,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>                                         assay_cvs<span class="op">=</span><span class="va">None</span>, n_mc_repeats<span class="op">=</span><span class="dv">16</span>,</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>                                         seed<span class="op">=</span><span class="dv">202611</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>engine.compute_multiwave_lme_pace(df_long, id_col<span class="op">=</span><span class="st">&quot;sid&quot;</span>,</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>                                  time_col<span class="op">=</span><span class="st">&quot;calendar&quot;</span>, min_waves<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div>
+<h3 data-number="5.9.2" id="value-7"><span class="header-section-number">5.9.2</span> Value</h3>
+<p><code>compute_longitudinal_pace</code> scores each participant on
+their shared observed panel across visits
+(<code>dt_years &gt; 0.25</code>) and returns <code>dt_years</code>,
+<code>shared_biomarker_count</code>, <code>shared_ici</code>,
+<code>shared_reviewable</code>, <code>delta_age_wave0</code>,
+<code>delta_age_wave1</code>, <code>pace_raw_yr_per_yr</code>,
+<code>pace_eb_yr_per_yr</code>, <code>pace_blomqvist_yr_per_yr</code>,
+<code>sigma2_tech_yr2</code>, <code>r_technical</code> and
+<code>eb_shrinkage_lambda</code>, with sample diagnostics in
+<code>result.attrs[&quot;diagnostics&quot;]</code>.
+<code>compute_multiwave_lme_pace</code> fits a profiled
+random-intercept/random-slope REML model and attaches convergence
+metadata in <code>result.attrs[&quot;fit&quot;]</code>.</p>
+<h2 data-number="5.10" id="extract_native_homeostatic_curves"><span class="header-section-number">5.10</span>
+extract_native_homeostatic_curves</h2>
+<h3 data-number="5.10.1" id="usage-9"><span class="header-section-number">5.10.1</span> Usage</h3>
+<div class="sourceCode" id="cb20"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>engine.extract_native_homeostatic_curves(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    markers<span class="op">=</span>(<span class="st">&quot;bmi&quot;</span>, <span class="st">&quot;glucose&quot;</span>, <span class="st">&quot;hemoglobin&quot;</span>, <span class="st">&quot;albumin&quot;</span>, <span class="st">&quot;creatinine&quot;</span>, <span class="st">&quot;sbp&quot;</span>),</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    reference_age<span class="op">=</span><span class="fl">55.0</span>, n_grid<span class="op">=</span><span class="dv">200</span>)</span></code></pre></div>
+<h3 data-number="5.10.2" id="value-8"><span class="header-section-number">5.10.2</span> Value</h3>
+<p>A <code>DataFrame</code> with <code>biomarker</code>,
+<code>axis</code>, <code>description</code>, <code>sex</code>,
+<code>reference_age</code>, <code>native_value</code>,
+<code>z_standardized</code>, <code>normative_z_at_reference_age</code>,
+<code>log_hazard_above_nadir</code> and
+<code>equivalent_age_years_above_nadir</code>.</p>
+<h2 data-number="5.11" id="supported-axis-survival-competing-risks-and-breadth-functions-resolvage.laws"><span class="header-section-number">5.11</span> Supported-axis survival,
+competing-risks and breadth functions (<code>resolvage.laws</code>)</h2>
+<h3 data-number="5.11.1" id="usage-10"><span class="header-section-number">5.11.1</span> Usage</h3>
+<div class="sourceCode" id="cb21"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> resolvage <span class="im">import</span> laws</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>prepared, axes, residual <span class="op">=</span> laws.prepare_supported_axes(</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    df, axis_gate<span class="op">=</span><span class="fl">0.40</span>, min_cohort_availability<span class="op">=</span><span class="fl">0.50</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>res_l1 <span class="op">=</span> laws.test_common_currency(</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    df, cohort<span class="op">=</span><span class="st">&quot;Study&quot;</span>, covars<span class="op">=</span>(<span class="st">&quot;age&quot;</span>, <span class="st">&quot;sex_female&quot;</span>),</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    t<span class="op">=</span><span class="st">&quot;t&quot;</span>, e<span class="op">=</span><span class="st">&quot;e&quot;</span>, w<span class="op">=</span><span class="va">None</span>, cluster_col<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    axis_gate<span class="op">=</span><span class="fl">0.40</span>, min_cohort_availability<span class="op">=</span><span class="fl">0.50</span>, robust<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>res_ic <span class="op">=</span> laws.test_common_currency_interval(</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    df_interval, cohort<span class="op">=</span><span class="st">&quot;Study&quot;</span>, covars<span class="op">=</span>(<span class="st">&quot;age&quot;</span>, <span class="st">&quot;sex_female&quot;</span>),</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    lower<span class="op">=</span><span class="st">&quot;lower&quot;</span>, upper<span class="op">=</span><span class="st">&quot;upper&quot;</span>, death<span class="op">=</span><span class="st">&quot;death&quot;</span>, cluster_col<span class="op">=</span><span class="st">&quot;cluster&quot;</span>,</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    axis_gate<span class="op">=</span><span class="fl">0.40</span>, min_cohort_availability<span class="op">=</span><span class="fl">0.50</span>)</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>pooled <span class="op">=</span> laws.pool_common_currency(</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>    per_axis, exclude_nhanes<span class="op">=</span><span class="va">True</span>, require_converged<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>res_l2 <span class="op">=</span> laws.double_dissociation_time_to_event(</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>    df, cohort<span class="op">=</span><span class="st">&quot;Study&quot;</span>, cause_col<span class="op">=</span><span class="st">&quot;cause&quot;</span>, cause_map<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>    covars<span class="op">=</span>(<span class="st">&quot;age&quot;</span>, <span class="st">&quot;sex_female&quot;</span>), t<span class="op">=</span><span class="st">&quot;t&quot;</span>, e<span class="op">=</span><span class="st">&quot;e&quot;</span>, cluster_col<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>    min_cause_events<span class="op">=</span><span class="dv">40</span>, axes<span class="op">=</span><span class="va">None</span>, n_folds<span class="op">=</span><span class="dv">5</span>, n_boot<span class="op">=</span><span class="dv">0</span>, seed<span class="op">=</span><span class="dv">51231</span>)</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>res_mnl <span class="op">=</span> laws.double_dissociation_decedent_mnlogit(</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>    df, cohort<span class="op">=</span><span class="st">&quot;Study&quot;</span>, cause_col<span class="op">=</span><span class="st">&quot;cause&quot;</span>, cause_map<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>    covars<span class="op">=</span>(<span class="st">&quot;age&quot;</span>, <span class="st">&quot;sex_female&quot;</span>), t<span class="op">=</span><span class="st">&quot;t&quot;</span>, e<span class="op">=</span><span class="st">&quot;e&quot;</span>, min_cause_events<span class="op">=</span><span class="dv">40</span>, axes<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a>draws <span class="op">=</span> laws.axis_posterior_draws(</span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a>    engine, y, age, sex, n_draws<span class="op">=</span><span class="dv">128</span>, seed<span class="op">=</span><span class="dv">51231</span>, student_t<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a>breadth <span class="op">=</span> laws.posterior_breadth(draws, threshold<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a>laws.test_breadth(</span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a>    df, cohort<span class="op">=</span><span class="st">&quot;Study&quot;</span>, breadth_col<span class="op">=</span><span class="st">&quot;E_n_eff&quot;</span>, covars<span class="op">=</span>(<span class="st">&quot;age&quot;</span>, <span class="st">&quot;sex_female&quot;</span>),</span>
+<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a>    t<span class="op">=</span><span class="st">&quot;t&quot;</span>, e<span class="op">=</span><span class="st">&quot;e&quot;</span>, w<span class="op">=</span><span class="va">None</span>, cluster_col<span class="op">=</span><span class="va">None</span>, binary_outcomes<span class="op">=</span>())</span>
+<span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a>laws.matched_breadth_contrast(</span>
+<span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a>    df, breadth_col<span class="op">=</span><span class="st">&quot;E_n_eff&quot;</span>, bins<span class="op">=</span><span class="dv">10</span>, t<span class="op">=</span><span class="st">&quot;t&quot;</span>, e<span class="op">=</span><span class="st">&quot;e&quot;</span>, cluster_col<span class="op">=</span><span class="va">None</span>)</span></code></pre></div>
+<h3 data-number="5.11.2" id="details-and-value"><span class="header-section-number">5.11.2</span> Details and Value</h3>
+<ul>
+<li><code>test_common_currency</code> and
+<code>test_common_currency_interval</code> return <code>per_axis</code>
+(including <code>se</code>, <code>ci95_low</code>,
+<code>ci95_high</code>, <code>covariance_type</code> and
+<code>converged</code>), <code>vcov_axes</code> (the full
+<code>(k x k)</code> robust/cluster-sandwich covariance matrix across
+supported axes) and <code>summary</code> (including
+<code>(k-1)</code>-df <code>wald_equal_rates</code> computed from the
+full sandwich covariance and likelihood-ratio timing shares).</li>
+<li><code>pool_common_currency</code> pools axis log-HRs via REML +
+modified Hartung–Knapp intervals, warns if non-converged rows are
+supplied, excludes them when <code>require_converged=True</code>, and
+stores diagnostics in <code>result.attrs[&quot;diagnostics&quot;]</code>.</li>
+<li><code>double_dissociation_time_to_event</code> fits the strictly
+nested six-model cause-stratified Lunn–McNeil Efron partial-likelihood
+hierarchy (<code>M_0</code>, <code>M_W_mag</code>,
+<code>M_W_full</code>, <code>M_H_mag</code>,
+<code>M_H_mag_W_comp</code>, <code>M_H_full</code>) with nested
+warm-starts, 5-fold grouped out-of-fold partial log-likelihood gains
+(<code>oof_delta_ll</code>), optional cluster-bootstrap 95% CIs,
+<code>converged</code>, <code>n_boot_requested</code>,
+<code>n_boot_valid</code> and full optimizer diagnostics in
+<code>result.attrs[&quot;diagnostics&quot;]</code>.</li>
+</ul>
+</body>
+</html>

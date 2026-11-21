@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resolvage"
+version = "1.0.0"
+description = "Measurement-aware physiological age, organ attributions and sequential reflex testing from incomplete clinical panels"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Huichuan Yu", email = "yuhch5@mail.sysu.edu.cn"}]
+maintainers = [{name = "Huichuan Yu", email = "yuhch5@mail.sysu.edu.cn"}]
+keywords = ["aging", "physiological-age", "clinical-biomarkers", "missing-data", "competing-risks"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Medical Science Apps."
+]
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scipy>=1.11"]
+
+[project.optional-dependencies]
+analysis = ["lifelines>=0.28", "statsmodels>=0.14"]
+test = ["pytest>=8", "lifelines>=0.28", "statsmodels>=0.14"]
+docs = ["reportlab>=4", "pypdf>=4"]
+
+[project.urls]
+Homepage = "https://github.com/hyu020/RESOLVAge"
+Documentation = "https://github.com/hyu020/RESOLVAge/blob/main/docs/RESOLVAge-manual.pdf"
+Issues = "https://github.com/hyu020/RESOLVAge/issues"
+
+[tool.setuptools.packages.find]
+include = ["resolvage*"]
+
+[tool.setuptools.package-data]
+resolvage = ["models/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

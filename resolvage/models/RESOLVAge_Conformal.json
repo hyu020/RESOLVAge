@@ -1,0 +1,824 @@
+{
+  "alpha": 0.05,
+  "draws": 256,
+  "seed": 51231,
+  "factors": [
+    [
+      "1–5 markers · No renal assay",
+      "All",
+      0.9094677254780295
+    ],
+    [
+      "1–5 markers · No renal assay",
+      "Typical",
+      0.9188959382964036
+    ],
+    [
+      "1–5 markers · No renal assay",
+      "High",
+      0.8475411055337164
+    ],
+    [
+      "SHARE mask",
+      "All",
+      0.7360420694148118
+    ],
+    [
+      "SHARE mask",
+      "Typical",
+      0.7369722498176763
+    ],
+    [
+      "SHARE mask",
+      "High",
+      0.730825840694044
+    ],
+    [
+      "6–10 markers · No renal assay",
+      "All",
+      0.9460031911467081
+    ],
+    [
+      "6–10 markers · No renal assay",
+      "Typical",
+      0.946737188652426
+    ],
+    [
+      "6–10 markers · No renal assay",
+      "High",
+      0.9535154364407169
+    ],
+    [
+      "3 markers",
+      "All",
+      0.8597405948860413
+    ],
+    [
+      "3 markers",
+      "Typical",
+      0.867272592167379
+    ],
+    [
+      "3 markers",
+      "High",
+      0.8057956154405739
+    ],
+    [
+      "5 markers",
+      "All",
+      0.9362005125223991
+    ],
+    [
+      "5 markers",
+      "Typical",
+      0.9476317598255557
+    ],
+    [
+      "5 markers",
+      "High",
+      0.7406042522866714
+    ],
+    [
+      "11–15 markers · No renal assay",
+      "All",
+      0.9573326219159772
+    ],
+    [
+      "11–15 markers · No renal assay",
+      "Typical",
+      0.9535806814513562
+    ],
+    [
+      "11–15 markers · No renal assay",
+      "High",
+      0.9775470063920292
+    ],
+    [
+      "1–5 markers · Other axis absent",
+      "All",
+      0.9017164927512782
+    ],
+    [
+      "1–5 markers · Other axis absent",
+      "Typical",
+      0.9031312873312517
+    ],
+    [
+      "1–5 markers · Other axis absent",
+      "High",
+      0.8938184142142144
+    ],
+    [
+      "6–10 markers · Other axis absent",
+      "All",
+      0.9831215736011006
+    ],
+    [
+      "6–10 markers · Other axis absent",
+      "Typical",
+      0.982015955524484
+    ],
+    [
+      "6–10 markers · Other axis absent",
+      "High",
+      1.0036326824340143
+    ],
+    [
+      "9 markers",
+      "All",
+      0.8335866727294371
+    ],
+    [
+      "9 markers",
+      "Typical",
+      0.8557198975834559
+    ],
+    [
+      "9 markers",
+      "High",
+      0.6819778715805791
+    ],
+    [
+      "11–15 markers · Other axis absent",
+      "All",
+      0.9862055791046428
+    ],
+    [
+      "11–15 markers · Other axis absent",
+      "Typical",
+      0.9851425531194763
+    ],
+    [
+      "11–15 markers · Other axis absent",
+      "High",
+      0.9947896005500523
+    ],
+    [
+      "Without Soma",
+      "All",
+      0.8790725055469776
+    ],
+    [
+      "Without Soma",
+      "Typical",
+      0.8868805317144677
+    ],
+    [
+      "Without Soma",
+      "High",
+      0.8345512562817281
+    ],
+    [
+      "1–5 markers · All axes represented",
+      "All",
+      0.9595497189490051
+    ],
+    [
+      "1–5 markers · All axes represented",
+      "Typical",
+      0.9569239071484881
+    ],
+    [
+      "1–5 markers · All axes represented",
+      "High",
+      1.0467280111855908
+    ],
+    [
+      "6–10 markers · All axes represented",
+      "All",
+      0.9436082164569738
+    ],
+    [
+      "6–10 markers · All axes represented",
+      "Typical",
+      0.9381344005771209
+    ],
+    [
+      "6–10 markers · All axes represented",
+      "High",
+      1.0003307946267688
+    ],
+    [
+      "11–15 markers · All axes represented",
+      "All",
+      0.9547834477566232
+    ],
+    [
+      "11–15 markers · All axes represented",
+      "Typical",
+      0.930773605493699
+    ],
+    [
+      "11–15 markers · All axes represented",
+      "High",
+      1.1096524235019076
+    ],
+    [
+      "KLoSA mask",
+      "All",
+      0.8508679535090427
+    ],
+    [
+      "KLoSA mask",
+      "Typical",
+      0.855468797513541
+    ],
+    [
+      "KLoSA mask",
+      "High",
+      0.7907707442063849
+    ],
+    [
+      "12 markers",
+      "All",
+      0.7958494198310824
+    ],
+    [
+      "12 markers",
+      "Typical",
+      0.8019309115544465
+    ],
+    [
+      "12 markers",
+      "High",
+      0.7555392384617244
+    ],
+    [
+      "Without Renal",
+      "All",
+      0.9490700175425122
+    ],
+    [
+      "Without Renal",
+      "Typical",
+      0.9590284587617299
+    ],
+    [
+      "Without Renal",
+      "High",
+      0.9353827562970604
+    ],
+    [
+      "Without Metab",
+      "All",
+      0.9002755493757727
+    ],
+    [
+      "Without Metab",
+      "Typical",
+      0.8918780554607626
+    ],
+    [
+      "Without Metab",
+      "High",
+      0.9808572510612189
+    ],
+    [
+      "Without Heme",
+      "All",
+      0.926312371872118
+    ],
+    [
+      "Without Heme",
+      "Typical",
+      0.9081280547874405
+    ],
+    [
+      "Without Heme",
+      "High",
+      1.0952452051754364
+    ],
+    [
+      "Without Imm",
+      "All",
+      0.8771755145955156
+    ],
+    [
+      "Without Imm",
+      "Typical",
+      0.8794495435661424
+    ],
+    [
+      "Without Imm",
+      "High",
+      0.851600459095296
+    ]
+  ],
+  "calibration": [
+    {
+      "group": "1–5 markers · No renal assay",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.9094677254780295,
+      "source": "All"
+    },
+    {
+      "group": "1–5 markers · No renal assay",
+      "dysregulation": "Typical",
+      "n": 2974,
+      "rank": 2827,
+      "factor": 0.9188959382964036,
+      "source": "Typical"
+    },
+    {
+      "group": "1–5 markers · No renal assay",
+      "dysregulation": "High",
+      "n": 456,
+      "rank": 435,
+      "factor": 0.8475411055337164,
+      "source": "High"
+    },
+    {
+      "group": "SHARE mask",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.7360420694148118,
+      "source": "All"
+    },
+    {
+      "group": "SHARE mask",
+      "dysregulation": "Typical",
+      "n": 2977,
+      "rank": 2830,
+      "factor": 0.7369722498176763,
+      "source": "Typical"
+    },
+    {
+      "group": "SHARE mask",
+      "dysregulation": "High",
+      "n": 453,
+      "rank": 432,
+      "factor": 0.730825840694044,
+      "source": "High"
+    },
+    {
+      "group": "6–10 markers · No renal assay",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.9460031911467081,
+      "source": "All"
+    },
+    {
+      "group": "6–10 markers · No renal assay",
+      "dysregulation": "Typical",
+      "n": 2955,
+      "rank": 2809,
+      "factor": 0.946737188652426,
+      "source": "Typical"
+    },
+    {
+      "group": "6–10 markers · No renal assay",
+      "dysregulation": "High",
+      "n": 475,
+      "rank": 453,
+      "factor": 0.9535154364407169,
+      "source": "High"
+    },
+    {
+      "group": "3 markers",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.8597405948860413,
+      "source": "All"
+    },
+    {
+      "group": "3 markers",
+      "dysregulation": "Typical",
+      "n": 3048,
+      "rank": 2897,
+      "factor": 0.867272592167379,
+      "source": "Typical"
+    },
+    {
+      "group": "3 markers",
+      "dysregulation": "High",
+      "n": 382,
+      "rank": 364,
+      "factor": 0.8057956154405739,
+      "source": "High"
+    },
+    {
+      "group": "5 markers",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.9362005125223991,
+      "source": "All"
+    },
+    {
+      "group": "5 markers",
+      "dysregulation": "Typical",
+      "n": 2953,
+      "rank": 2807,
+      "factor": 0.9476317598255557,
+      "source": "Typical"
+    },
+    {
+      "group": "5 markers",
+      "dysregulation": "High",
+      "n": 477,
+      "rank": 455,
+      "factor": 0.7406042522866714,
+      "source": "High"
+    },
+    {
+      "group": "11–15 markers · No renal assay",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.9573326219159772,
+      "source": "All"
+    },
+    {
+      "group": "11–15 markers · No renal assay",
+      "dysregulation": "Typical",
+      "n": 2863,
+      "rank": 2721,
+      "factor": 0.9535806814513562,
+      "source": "Typical"
+    },
+    {
+      "group": "11–15 markers · No renal assay",
+      "dysregulation": "High",
+      "n": 567,
+      "rank": 540,
+      "factor": 0.9775470063920292,
+      "source": "High"
+    },
+    {
+      "group": "1–5 markers · Other axis absent",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.9017164927512782,
+      "source": "All"
+    },
+    {
+      "group": "1–5 markers · Other axis absent",
+      "dysregulation": "Typical",
+      "n": 2993,
+      "rank": 2845,
+      "factor": 0.9031312873312517,
+      "source": "Typical"
+    },
+    {
+      "group": "1–5 markers · Other axis absent",
+      "dysregulation": "High",
+      "n": 437,
+      "rank": 417,
+      "factor": 0.8938184142142144,
+      "source": "High"
+    },
+    {
+      "group": "6–10 markers · Other axis absent",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.9831215736011006,
+      "source": "All"
+    },
+    {
+      "group": "6–10 markers · Other axis absent",
+      "dysregulation": "Typical",
+      "n": 2920,
+      "rank": 2775,
+      "factor": 0.982015955524484,
+      "source": "Typical"
+    },
+    {
+      "group": "6–10 markers · Other axis absent",
+      "dysregulation": "High",
+      "n": 510,
+      "rank": 486,
+      "factor": 1.0036326824340143,
+      "source": "High"
+    },
+    {
+      "group": "9 markers",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.8335866727294371,
+      "source": "All"
+    },
+    {
+      "group": "9 markers",
+      "dysregulation": "Typical",
+      "n": 2869,
+      "rank": 2727,
+      "factor": 0.8557198975834559,
+      "source": "Typical"
+    },
+    {
+      "group": "9 markers",
+      "dysregulation": "High",
+      "n": 561,
+      "rank": 534,
+      "factor": 0.6819778715805791,
+      "source": "High"
+    },
+    {
+      "group": "11–15 markers · Other axis absent",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.9862055791046428,
+      "source": "All"
+    },
+    {
+      "group": "11–15 markers · Other axis absent",
+      "dysregulation": "Typical",
+      "n": 2879,
+      "rank": 2736,
+      "factor": 0.9851425531194763,
+      "source": "Typical"
+    },
+    {
+      "group": "11–15 markers · Other axis absent",
+      "dysregulation": "High",
+      "n": 551,
+      "rank": 525,
+      "factor": 0.9947896005500523,
+      "source": "High"
+    },
+    {
+      "group": "Without Soma",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.8790725055469776,
+      "source": "All"
+    },
+    {
+      "group": "Without Soma",
+      "dysregulation": "Typical",
+      "n": 2839,
+      "rank": 2698,
+      "factor": 0.8868805317144677,
+      "source": "Typical"
+    },
+    {
+      "group": "Without Soma",
+      "dysregulation": "High",
+      "n": 591,
+      "rank": 563,
+      "factor": 0.8345512562817281,
+      "source": "High"
+    },
+    {
+      "group": "1–5 markers · All axes represented",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.9595497189490051,
+      "source": "All"
+    },
+    {
+      "group": "1–5 markers · All axes represented",
+      "dysregulation": "Typical",
+      "n": 3000,
+      "rank": 2851,
+      "factor": 0.9569239071484881,
+      "source": "Typical"
+    },
+    {
+      "group": "1–5 markers · All axes represented",
+      "dysregulation": "High",
+      "n": 430,
+      "rank": 410,
+      "factor": 1.0467280111855908,
+      "source": "High"
+    },
+    {
+      "group": "6–10 markers · All axes represented",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.9436082164569738,
+      "source": "All"
+    },
+    {
+      "group": "6–10 markers · All axes represented",
+      "dysregulation": "Typical",
+      "n": 2895,
+      "rank": 2752,
+      "factor": 0.9381344005771209,
+      "source": "Typical"
+    },
+    {
+      "group": "6–10 markers · All axes represented",
+      "dysregulation": "High",
+      "n": 535,
+      "rank": 510,
+      "factor": 1.0003307946267688,
+      "source": "High"
+    },
+    {
+      "group": "11–15 markers · All axes represented",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.9547834477566232,
+      "source": "All"
+    },
+    {
+      "group": "11–15 markers · All axes represented",
+      "dysregulation": "Typical",
+      "n": 2858,
+      "rank": 2717,
+      "factor": 0.930773605493699,
+      "source": "Typical"
+    },
+    {
+      "group": "11–15 markers · All axes represented",
+      "dysregulation": "High",
+      "n": 572,
+      "rank": 545,
+      "factor": 1.1096524235019076,
+      "source": "High"
+    },
+    {
+      "group": "KLoSA mask",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.8508679535090427,
+      "source": "All"
+    },
+    {
+      "group": "KLoSA mask",
+      "dysregulation": "Typical",
+      "n": 3162,
+      "rank": 3005,
+      "factor": 0.855468797513541,
+      "source": "Typical"
+    },
+    {
+      "group": "KLoSA mask",
+      "dysregulation": "High",
+      "n": 268,
+      "rank": 256,
+      "factor": 0.7907707442063849,
+      "source": "High"
+    },
+    {
+      "group": "12 markers",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.7958494198310824,
+      "source": "All"
+    },
+    {
+      "group": "12 markers",
+      "dysregulation": "Typical",
+      "n": 2822,
+      "rank": 2682,
+      "factor": 0.8019309115544465,
+      "source": "Typical"
+    },
+    {
+      "group": "12 markers",
+      "dysregulation": "High",
+      "n": 608,
+      "rank": 579,
+      "factor": 0.7555392384617244,
+      "source": "High"
+    },
+    {
+      "group": "Without Renal",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.9490700175425122,
+      "source": "All"
+    },
+    {
+      "group": "Without Renal",
+      "dysregulation": "Typical",
+      "n": 2815,
+      "rank": 2676,
+      "factor": 0.9590284587617299,
+      "source": "Typical"
+    },
+    {
+      "group": "Without Renal",
+      "dysregulation": "High",
+      "n": 615,
+      "rank": 586,
+      "factor": 0.9353827562970604,
+      "source": "High"
+    },
+    {
+      "group": "Without Metab",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.9002755493757727,
+      "source": "All"
+    },
+    {
+      "group": "Without Metab",
+      "dysregulation": "Typical",
+      "n": 2844,
+      "rank": 2703,
+      "factor": 0.8918780554607626,
+      "source": "Typical"
+    },
+    {
+      "group": "Without Metab",
+      "dysregulation": "High",
+      "n": 586,
+      "rank": 558,
+      "factor": 0.9808572510612189,
+      "source": "High"
+    },
+    {
+      "group": "Without Heme",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.926312371872118,
+      "source": "All"
+    },
+    {
+      "group": "Without Heme",
+      "dysregulation": "Typical",
+      "n": 2877,
+      "rank": 2735,
+      "factor": 0.9081280547874405,
+      "source": "Typical"
+    },
+    {
+      "group": "Without Heme",
+      "dysregulation": "High",
+      "n": 553,
+      "rank": 527,
+      "factor": 1.0952452051754364,
+      "source": "High"
+    },
+    {
+      "group": "Without Imm",
+      "dysregulation": "All",
+      "n": 3430,
+      "rank": 3260,
+      "factor": 0.8771755145955156,
+      "source": "All"
+    },
+    {
+      "group": "Without Imm",
+      "dysregulation": "Typical",
+      "n": 2855,
+      "rank": 2714,
+      "factor": 0.8794495435661424,
+      "source": "Typical"
+    },
+    {
+      "group": "Without Imm",
+      "dysregulation": "High",
+      "n": 575,
+      "rank": 548,
+      "factor": 0.851600459095296,
+      "source": "High"
+    }
+  ],
+  "panel_rules": {
+    "Without Renal": {
+      "method": "Signed by CRP and age",
+      "factors": {
+        "All": [
+          0.7300458184594906,
+          1.214600112437988
+        ],
+        "CRP <3": [
+          0.730853342896571,
+          1.1354899582485216
+        ],
+        "CRP >=3": [
+          0.7171169957180736,
+          1.3877619473989178
+        ],
+        "CRP <3 / 20–59": [
+          0.5966686779322917,
+          1.0771117492350868
+        ],
+        "CRP <3 / 60+": [
+          0.8706908526006244,
+          1.276728774874056
+        ],
+        "CRP >=3 / 20–59": [
+          0.6133707763321815,
+          1.3152716510564462
+        ],
+        "CRP >=3 / 60+": [
+          0.8826649221684323,
+          1.6096780816500118
+        ]
+      }
+    }
+  }
+}
